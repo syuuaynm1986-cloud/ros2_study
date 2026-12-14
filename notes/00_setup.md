@@ -13,3 +13,13 @@
 - `ssh-keygen -t ed25519 -C "<noreplyアドレス>"`
 - 公開鍵を GitHub の SSH and GPG keys に登録
 - `ssh -T git@github.com` で接続確認
+
+## GitHub アカウント
+- Settings → Emails で「Keep my email addresses private」を有効化
+- 表示される noreply アドレスを git の user.email に設定（公開リポジトリでメールアドレスを晒さないため）
+
+## リポジトリ作成と初回 push（2026-12-14）
+- GitHub で空の ros2_study リポジトリを作成（README などのチェックは外す）
+- `mkdir -p ~/ros2_study/notes && cd ~/ros2_study && git init`
+- README.md / .gitignore（build/ install/ log/）/ notes/00_setup.md を作成
+- `git add .` → `git commit -m "..."` → `git remote add origin git@github.com:<user>/ros2_study.git` → `git push -u origin main`
