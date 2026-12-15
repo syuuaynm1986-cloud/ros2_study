@@ -23,3 +23,16 @@
 - `mkdir -p ~/ros2_study/notes && cd ~/ros2_study && git init`
 - README.md / .gitignore（build/ install/ log/）/ notes/00_setup.md を作成
 - `git add .` → `git commit -m "..."` → `git remote add origin git@github.com:<user>/ros2_study.git` → `git push -u origin main`
+
+## ROS 2 Jazzy インストール（2026-12-15）
+- ロケールを UTF-8 に: `sudo locale-gen en_US en_US.UTF-8` → `sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8`
+- `sudo add-apt-repository universe`
+- ROS の apt リポジトリは ros2-apt-source パッケージで追加（古い記事の keyring 手動追加方式は使わない）
+- `sudo apt install ros-dev-tools ros-jazzy-desktop`
+- 動作確認: ターミナル2つで `ros2 run demo_nodes_cpp talker` / `ros2 run demo_nodes_py listener`
+  - C++ の talker と Python の listener がトピックで通信できた
+
+## 環境変数の自動読み込み
+- `echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc`
+- `printenv ROS_DISTRO` → jazzy で確認
+- ※ ~/.bashrc はリポジトリ外なので、内容はこのメモで管理する
